@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicción Pro | Mundial 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        
+        <div class="ad-banner">
+            <p style="color: #64748b; font-size: 12px;">Espacio Publicitario (250x300)</p>
+        </div>
+
+        <header class="top-nav">
+            <div class="logo">⚽ ¡Acierta tus Apuestas al <span>Mundial 2026!</span> </div>
+            
+            <div class="search-container">
+                <input type="text" id="input-local" placeholder="Equipo 1" autocomplete="off">
+                <div class="vs-badge">VS</div>
+                <input type="text" id="input-visitante" placeholder="Equipo 2" autocomplete="off">
+                
+                <select id="select-importance" class="importance-select">
+                    <option value="friendly">Partido Amistoso</option>
+                    <option value="league" selected>Fase de Grupos / Liga</option>
+                    <option value="knockout">Eliminatoria / Final</option>
+                </select>
+
+                <label class="neutral-toggle">
+                    <input type="checkbox" id="check-neutral">
+                    <span>🌍 Cancha Neutral</span>
+                </label>
+
+                <button id="btn-analizar" class="btn-pro">Analizar Partido</button>
+            </div>
+        </header>
+
+        <div class="ad-banner">
+            <p style="color: #64748b; font-size: 12px;">Espacio Publicitario (250x300)</p>
+        </div>
+
+        <div id="loader" class="loader-container" style="display: none;">
+            <div class="spinner"></div>
+            <p>Conectando con la API y calculando probabilidades reales...</p>
+        </div>
+
+        <div id="resultados" class="grid-container" style="display: none;">
+            
+            <section class="match-header card fade-in">
+                <div class="team">
+                    <h2 id="name-local">--</h2>
+                    <span class="tag local-tag" id="tag-local">Local</span>
+                    <div id="form-local-detail" class="team-form-detail"></div>
+                </div>
+                <div class="score-prediction">
+                    <p>Marcador Probable</p>
+                    <h1 id="exact-score">--</h1>
+                    <div id="confidence-badge" class="badge">--</div>
+                </div>
+                <div class="team">
+                    <h2 id="name-visitante">--</h2>
+                    <span class="tag away-tag" id="tag-visitante">Visitante</span>
+                    <div id="form-visitante-detail" class="team-form-detail"></div>
+                </div>
+            </section>
+
+            <div class="odds-container fade-in delay-1">
+                <div class="odd-box">
+                    <span class="odd-label" id="label-odd-local">Cuota Local</span>
+                    <strong id="odd-local">--</strong>
+                </div>
+                <div class="odd-box">
+                    <span class="odd-label">Empate</span>
+                    <strong id="odd-draw">--</strong>
+                </div>
+                <div class="odd-box">
+                    <span class="odd-label" id="label-odd-visitante">Cuota Visitante</span>
+                    <strong id="odd-away">--</strong>
+                </div>
+            </div>
+
+            <div class="card fade-in delay-1">
+                <h3 class="card-title">1X2 - Probabilidad Principal</h3>
+                <div class="bar-container">
+                    <div class="bar-labels">
+                        <span id="label-local">Victoria Local</span>
+                        <span id="pct-local">--%</span>
+                    </div>
+                    <div class="progress-bar"><div id="fill-local" class="fill local"></div></div>
+                </div>
+                <div class="bar-container">
+                    <div class="bar-labels">
+                        <span>Empate</span>
+                        <span id="pct-draw">--%</span>
+                    </div>
+                    <div class="progress-bar"><div id="fill-draw" class="fill draw"></div></div>
+                </div>
+                <div class="bar-container">
+                    <div class="bar-labels">
+                        <span id="label-visitante">Victoria Visitante</span>
+                        <span id="pct-away">--%</span>
+                    </div>
+                    <div class="progress-bar"><div id="fill-away" class="fill away"></div></div>
+                </div>
+            </div>
+
+            <div class="card fade-in delay-2">
+                <h3 class="card-title">Mercado de Goles (Over/Under)</h3>
+                <ul id="goals-list" class="stats-list"></ul>
+            </div>
+
+            <div class="card fade-in delay-3">
+                <h3 class="card-title">Mercados Especiales</h3>
+                <ul id="special-markets" class="stats-list"></ul>
+            </div>
+
+            <div class="card transparency-card fade-in delay-4">
+                <h3 class="card-title">Transparencia y Análisis</h3>
+                <div class="transparency-content">
+                    <p><strong>Fuente de Datos:</strong> <span id="data-source" style="color: var(--accent);">--</span></p>
+                    <p><strong>Análisis Integral:</strong> <span id="data-justification">--</span></p>
+                </div>
+            </div>
+
+            <div class="card chart-card fade-in delay-4">
+                <h3 class="card-title">Análisis de Algoritmo (Radar)</h3>
+                <div class="chart-container">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+    
+    <div id="ad-locker-modal" class="locker-overlay" style="display: none;">
+        <div class="locker-wrapper">
+            
+            <div id="locker-banner-top" class="locker-ad-container"></div>
+            
+            <div class="locker-box">
+                <div class="locker-icon">🔒</div>
+                <h2>Acceso Requerido</h2>
+                <p id="locker-instructions">Completa los pasos para desbloquear el análisis.</p>
+                
+                <div class="locker-buttons"></div>
+
+                <div class="locker-progress">
+                    <span id="click-counter">Clics: 0 / 2</span>
+                </div>
+
+                <div class="locker-timer">
+                    ⏳ Espera <span id="time-left">15</span> segundos...
+                </div>
+
+                <button id="btn-unlock-results" class="btn-pro btn-disabled" disabled>VER RESULTADOS DEL PARTIDO</button>
+            </div>
+
+            <div id="locker-banner-bottom" class="locker-ad-container"></div>
+            
+        </div>
+    </div>
+    
+</body>
+</html>
